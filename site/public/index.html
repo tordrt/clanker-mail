@@ -294,7 +294,7 @@ footer a:hover { color: var(--fg); }
 .session .replay:hover { color: var(--fg); }
 .session .status, .session .typing, .session .notif { display: none; }
 
-/* Live chat playback, only when JavaScript runs and motion is allowed */
+/* Live chat playback when JavaScript runs */
 .session.anim { position: relative; }
 .session.anim .log {
   height: 460px;
@@ -600,7 +600,7 @@ footer a:hover { color: var(--fg); }
   // Play the example session like a live chat when it first comes into view.
   // The chat window has a fixed height, so the page below never moves.
   const session = document.querySelector(".session");
-  if (session && "IntersectionObserver" in window && CSS.supports("selector(:has(*))") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (session && "IntersectionObserver" in window && CSS.supports("selector(:has(*))")) {
     const log = session.querySelector(".log");
     const replay = session.querySelector(".replay");
     const typing = session.querySelector(".typing");
